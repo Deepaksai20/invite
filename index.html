@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2025 Commencement Ceremony — Invitation</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Enhanced styles -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+    :root{
+      --navy-1:#0f293c;
+      --navy-2:#163753;
+      --gold:#FFC300;
+      --accent:#FF5733;
+      --glass-bg: rgba(255,255,255,0.6);
+    }
+
+    html,body{
+      height:100%;
+    }
+
+    body {
+      margin:0;
+      font-family: 'Inter', sans-serif;
+      background: #0f172a; /* Fallback background */
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      color:#0b1720;
+      line-height:1.5;
+      padding:0;
+      box-sizing:border-box;
+      overflow: hidden;
+    }
+
+    .main-container {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Card base - Full screen */
+    .card {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Landing (hero) */
+    .hero {
+      padding: 1rem;
+      text-align:center;
+      position:relative;
+      /* Vertically center content */
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem; /* Space out hero elements */
+    }
+
+    /* Landing page specific background with image */
+    #view-landing {
+      background-image: 
+        linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)),
+        url('./shared image.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* --- SHARED NEON BACKGROUND --- */
+    .card-neon {
+      background-color: #0f172a;
+      background-image:
+        radial-gradient(at 20% 15%, hsla(204,80%,50%,0.2) 0px, transparent 50%),
+        radial-gradient(at 80% 25%, hsla(300,70%,60%,0.2) 0px, transparent 50%),
+        radial-gradient(at 50% 80%, hsla(240,70%,60%,0.2) 0px, transparent 50%),
+        radial-gradient(at 75% 70%, hsla(33,80%,55%,0.15) 0px, transparent 50%);
+      backdrop-filter: none;
+      color: #ffffff;
+    }
+    .card-neon h2,
+    .card-neon .info-card h3 {
+      color: #ffffff;
+      background:transparent !important;
+      -webkit-text-fill-color: initial !important;
+      -webkit-background-clip: initial !important;
+    }
+    .card-neon p,
+    .card-neon .hero-sub,
+    .card-neon .info-card p,
+    .card-neon .back-btn {
+      color: #cbd5e1;
+    }
+    .card-neon .info-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 6px solid #0ea5e9;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .card-neon .info-card svg path{
+      stroke: #e2e8f0;
+    }
+    .card-neon hr {
+      background: linear-gradient(90deg, #0ea5e9, #a855f7) !important;
+    }
+    .card-neon .back-btn {
+      border-color: #64748b;
+    }
+    .card-neon .back-btn:hover {
+      background-color: #334155;
+      color: #ffffff;
+    }
+
+    /* Animated gradient heading */
+    .grad-heading{
+      font-weight:800;
+      letter-spacing:-0.02em;
+      line-height:1.1; /* Adjusted for two lines */
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      background: linear-gradient(90deg, var(--gold), #FF9C3D, #ffd54a);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-size:200% 100%;
+      animation: gradientMove 6s linear infinite;
+      margin:0;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .hero-sub {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      max-width: 55ch; /* Limit width for readability */
+      margin-left:auto;
+      margin-right:auto;
+      color: #cbd5e1;
+    }
+
+    /* Countdown */
+    #countdown-container {
+      display:inline-block;
+      padding:1.25rem 2rem;
+      border-radius:1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      background: rgba(0,0,0,0.15);
+      backdrop-filter: blur(5px);
+      text-align:center;
+    }
+    #countdown {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+      font-weight:800;
+      font-size: clamp(1.8rem, 4vw, 3.5rem);
+      color: var(--gold);
+    }
+    #countdown-sub {
+      font-size:0.8rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.15em;
+      margin-top:0.25rem;
+      text-transform: uppercase;
+    }
+
+    /* Primary CTA */
+    .btn-primary {
+      display:inline-block;
+      background: linear-gradient(90deg, rgba(255,195,0,1), rgba(255,87,51,0.96));
+      color: #0f172a;
+      padding:1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight:800;
+      border-radius:999px;
+      box-shadow: 0 10px 30px rgba(255,140,22,0.14), inset 0 -2px 8px rgba(0,0,0,0.06);
+      border: none;
+      cursor:pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(255,140,22,0.22);
+      color: #fff;
+    }
+
+    /* Inner pages content wrapper */
+    .content-wrapper {
+      width: 100%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+    /* Make inner page cards scrollable and center their content */
+    .invitation, #view-graduates {
+      justify-content: center;
+      align-items: center;
+      overflow-y: auto;
+    }
+
+    .inv-grid {
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:1rem;
+      margin-bottom:1.25rem;
+    }
+    .info-card {
+      padding:1.25rem;
+      border-radius:0.9rem;
+      text-align:center;
+      transition: transform 0.18s ease;
+    }
+    .info-card:hover{ transform: translateY(-6px); }
+
+    .info-card h3 { margin:0.25rem 0 0.25rem; font-size:1.3rem; font-weight:800; }
+    .info-card p { margin:0; font-weight:700; font-size:1.05rem; }
+
+    /* Graduates page content */
+    .graduates-content {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        min-height: 0;
+        gap: 1.5rem;
+    }
+    .graduates-table {
+      border-radius:0.9rem;
+      overflow-y: auto;
+      flex-grow: 1;
+      border:1px solid rgba(255,255,255,0.1);
+      background: transparent;
+    }
+    .graduates-table table {
+      width: 100%;
+    }
+    .graduates-table thead th {
+      background: linear-gradient(90deg, var(--navy-1), var(--navy-2));
+      color: var(--gold);
+      padding:1rem 1.25rem;
+      text-align:left;
+      font-weight:800;
+      font-size:0.9rem;
+      letter-spacing:0.06em;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .graduates-table td {
+      padding:0.9rem 1.25rem;
+      border-bottom:1px solid rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+    }
+    .graduates-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateY(-2px);
+      transition: all 0.12s ease;
+      cursor:pointer;
+    }
+    .id-cell {
+      font-family: ui-monospace, "Roboto Mono", monospace;
+      color:#94a3b8;
+      font-weight:700;
+    }
+
+    /* Page transitions */
+    .page-transition {
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .page-enter { opacity:0; transform:scale(0.98); }
+
+    /* Confetti container */
+    .confetti-container {
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:1000;
+      overflow:hidden;
+    }
+    .confetto {
+      position:absolute;
+      width:9px;
+      height:9px;
+      border-radius:2px;
+      will-change: transform, opacity;
+      opacity:0;
+      transform-origin:center;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+    .confetto.active { opacity:1; }
+
+    /* Music Control Button */
+    .music-control-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 24px rgba(255, 195, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 1001;
+      backdrop-filter: blur(10px);
+    }
+    .music-control-btn:hover {
+      transform: scale(1.1) translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 195, 0, 0.4), 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+    .music-control-btn:active {
+      transform: scale(0.95);
+    }
+    .music-icon {
+      width: 28px;
+      height: 28px;
+      color: #0f172a;
+      transition: all 0.3s ease;
+    }
+    .music-control-btn:hover .music-icon {
+      color: #ffffff;
+    }
+
+    /* small responsive tweaks */
+    @media (max-width: 860px) {
+      .inv-grid { grid-template-columns: 1fr; }
+      .content-wrapper { padding: 1.5rem 1rem; }
+      .music-control-btn {
+        width: 50px;
+        height: 50px;
+        bottom: 1.5rem;
+        right: 1.5rem;
+      }
+      .music-icon {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <!-- Confetti Container -->
+  <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+  <!-- Hidden audio -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="./music.mp3" type="audio/mp3">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Music Control Button -->
+  <button id="music-control-btn" class="music-control-btn" onclick="toggleMusic()" aria-label="Toggle music">
+    <svg id="play-icon" class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+    </svg>
+    <svg id="pause-icon" class="music-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="6" y="4" width="4" height="16"></rect>
+      <rect x="14" y="4" width="4" height="16"></rect>
+    </svg>
+  </button>
+
+  <div id="app" class="main-container">
+
+    <!-- VIEW 1: Landing / Hero -->
+    <section id="view-landing" class="card hero card-neon page-transition page-enter" role="region" aria-label="Landing">
+      <h1 class="grad-heading">The 2025<br>Graduation Ceremony</h1>
+      <p class="hero-sub">You are cordially invited to witness this momentous occasion and celebrate the achievements of MSU Batch 2.</p>
+
+      <div id="countdown-container" aria-live="polite">
+        <div id="countdown">Loading...</div>
+        <div id="countdown-sub">Days &nbsp; Hours &nbsp; Minutes &nbsp; Seconds</div>
+      </div>
+
+      <div>
+        <button class="btn-primary" onclick="handlePrimaryClick()" aria-label="View official invitation">View Official Invitation</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Invitation Details -->
+    <section id="view-invitation" class="card invitation card-neon hidden page-transition page-enter" role="region" aria-label="Invitation Details">
+      <div class="content-wrapper">
+        <h2 class="text-4xl font-extrabold text-center">Graduation Ceremony</h2>
+        <p class="text-center text-sm mb-6">We cordially invite you and your esteemed guests to join us in celebrating the achievements of MSU Batch 2.</p>
+
+        <hr style="border:none; height:4px; width:6rem; margin:auto; border-radius:999px; margin-bottom:1rem;"/>
+
+        <div class="inv-grid mb-6">
+          <div class="info-card">
+            <svg class="mx-auto mb-2 w-10 h-10" viewBox="0 0 24 24" fill="none"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="text-xs uppercase tracking-wide">Date of Ceremony</p>
+            <h3>Friday, October 31, 2025</h3>
+          </div>
+
+          <div class="info-card">
+            <svg class="mx-auto mb-2 w-10 h-10" viewBox="0 0 24 24" fill="none"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="text-xs uppercase tracking-wide">Schedule</p>
+            <h3>12:00 PM - 3:00 PM </h3>
+          </div>
+
+          <div class="info-card">
+            <svg class="mx-auto mb-2 w-10 h-10" viewBox="0 0 24 24" fill="none"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243m0 0A7.001 7.001 0 0118 10a7.001 7.001 0 01-14 0 7.001 7.001 0 0110.657-5.657z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p class="text-xs uppercase tracking-wide">Location</p>
+            <h3> L14, BOARD ROOM, MU SIGMA</h3>
+          </div>
+        </div>
+
+        <p class="text-sm border-t border-gray-700 pt-4">This ceremony marks a significant milestone in the academic journey of our students. We look forward to sharing this joyous occasion with Mentors,MSU Team, and distinguished guests. Your presence would greatly honor our graduates.</p>
+
+        <div class="text-center my-8">
+          <button onclick="switchView('view-graduates');" class="btn-primary" aria-label="View graduating candidates">View Graduating Candidates</button>
+        </div>
+
+        <div class="text-center">
+          <button onclick="switchView('view-landing')" class="back-btn px-6 py-2 rounded-full border transition-colors">Back to Announcement</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Graduates -->
+    <section id="view-graduates" class="card card-neon hidden page-transition page-enter" role="region" aria-label="Graduates">
+      <div class="content-wrapper graduates-content">
+        <h2 class="text-2xl font-bold" style="display:flex;align-items:center;gap:0.6rem;">
+          <span style="display:inline-block;width:12px;height:12px;background:linear-gradient(90deg,var(--gold),var(--accent));border-radius:3px;"></span>
+          List of Candidates for Graduation, Class of 2025
+        </h2>
+
+        <div class="graduates-table shadow-sm">
+          <table>
+            <thead>
+              <tr>
+                <th>Graduate Name</th>
+                <th>Emp ID</th>
+              </tr>
+            </thead>
+            <tbody id="graduates-list"></tbody>
+          </table>
+        </div>
+
+        <div class="text-center">
+          <button onclick="switchView('view-landing')" class="back-btn px-8 py-3 rounded-full border transition-colors">Back to Main Announcement</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- JavaScript: Countdown, Views, Confetti, Graduates -->
+  <script>
+    // --- Configuration ---
+    // Use local time (IST will apply if user's machine is in IST)
+    const GRADUATION_DATE = new Date("October 31, 2025 12:00:00").getTime();
+
+    const GRADUATES = [
+      { name: "Ritosuvra Ray", id: "17261" },
+      { name: "Debjit Maji", id: "17263" },
+      { name: "Mohnish Mishra", id: "17264" },
+      { name: "Dhruv Mishra", id: "17265" },
+      { name: "Jeet Hait", id: "17266" },
+      { name: "Shivam Kumar", id: "17269" },
+      { name: "Deepak U", id: "17270" },
+      { name: "Karan Raghuram Naik", id: "17271" },
+      { name: "Yoga R", id: "17272" },
+      { name: "Ramanujan V", id: "17273" },
+      { name: "Neharika Attri", id: "17278" },
+      { name: "Sarthak Pandey", id: "17279" },
+      { name: "Shirsha Chakraborty", id: "17281" },
+      { name: "Pratheeksha R Rao", id: "17282" },
+      { name: "Vonteddu Poojitha", id: "17284" },
+      { name: "Mithun P", id: "17285" },
+      { name: "Ponna Sai Sri Manasa", id: "17287" },
+      { name: "Rishabh Nahata", id: "17291" },
+      { name: "Vasu Agrawal", id: "17292" },
+      { name: "M Sri Vaishnavi", id: "17293" },
+      { name: "Sounak Pramanik", id: "17297" },
+      { name: "Aashutosh Shukla", id: "17298" },
+      { name: "Sagar K", id: "17299" },
+      { name: "Ragavi K", id: "17311" },
+      { name: "Satya Prakash", id: "17313" },
+      { name: "Thummalapalli Kalyan", id: "17320" },
+      { name: "Juluri Kowshik", id: "17329" },
+      { name: "Hariganesh Rm", id: "17330" },
+      { name: "Raina Chatterjee", id: "17331" },
+      { name: "Aniruddha Sharma", id: "17334" },
+      { name: "Nallam Nikhil Reddy", id: "17335" },
+      { name: "Sumit Raj", id: "17337" },
+      { name: "Shobika V", id: "17341" },
+      { name: "Talasila Bhanu Sumanth", id: "17342" },
+      { name: "Kotte Bhargava Sai", id: "17344" }
+    ];
+
+    let countdownInterval;
+    let isMusicPlaying = false;
+    const confettiColors = ['#FFC300', '#102A43', '#FFFFFF', '#FF5733'];
+
+    // --- Confetti ---
+    function createConfetto(x, y, color, size, duration, rotateEnd, xEnd) {
+      const confetto = document.createElement('div');
+      confetto.className = 'confetto active';
+      confetto.style.background = color;
+      confetto.style.width = size + 'px';
+      confetto.style.height = size + 'px';
+      // start near viewport center but varied
+      const left = (window.innerWidth / 2) + x;
+      const top = (window.innerHeight / 2) + y;
+      confetto.style.left = left + 'px';
+      confetto.style.top = top + 'px';
+      confetto.style.opacity = 0;
+      confetto.style.transform = `translateY(0) rotate(0deg)`;
+      confetto.style.transition = `transform ${duration}s cubic-bezier(.2,.9,.3,1), opacity ${duration}s linear`;
+
+      // append and animate after a tick
+      requestAnimationFrame(() => {
+        confetto.style.opacity = 1;
+        const xMove = xEnd;
+        const yMove = window.innerHeight + 200;
+        const rotate = rotateEnd;
+        confetto.style.transform = `translate(${xMove}px, ${yMove}px) rotate(${rotate}deg)`;
+      });
+
+      // remove after animation
+      setTimeout(() => {
+        confetto.remove();
+      }, (duration * 1000) + 300);
+
+      return confetto;
+    }
+
+    function blastConfetti() {
+      const container = document.getElementById('confetti-container');
+      if (!container) return;
+      // create ~60 confetti pieces
+      for (let i = 0; i < 60; i++) {
+        const x = (Math.random() - 0.5) * 240; // spread horizontally
+        const y = (Math.random() - 0.5) * 120;
+        const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+        const size = Math.random() * 9 + 4; // 4 - 13 px
+        const duration = Math.random() * 1.8 + 2.6; // 2.6 - 4.4s
+        const rotateEnd = Math.random() * 900 + 180;
+        const xEnd = (Math.random() - 0.5) * (window.innerWidth * 1.2);
+        const conf = createConfetto(x, y, color, size, duration, rotateEnd, xEnd);
+        container.appendChild(conf);
+      }
+    }
+
+    // --- Audio ---
+    function playMusic() {
+      const audio = document.getElementById('bg-music');
+      if (!audio) return;
+      audio.volume = 0.28;
+      audio.play().then(() => {
+        isMusicPlaying = true;
+        updateMusicIcon();
+      }).catch(e => {
+        console.warn("Audio could not autoplay:", e);
+      });
+    }
+
+    function stopMusic() {
+      const audio = document.getElementById('bg-music');
+      if (!audio) return;
+      audio.pause();
+      audio.currentTime = 0;
+      isMusicPlaying = false;
+      updateMusicIcon();
+    }
+
+    function toggleMusic() {
+      const audio = document.getElementById('bg-music');
+      if (!audio) return;
+
+      if (audio.paused) {
+        audio.volume = 0.28;
+        audio.play().then(() => {
+          isMusicPlaying = true;
+          updateMusicIcon();
+        }).catch(e => {
+          console.warn("Audio playback failed:", e);
+        });
+      } else {
+        audio.pause();
+        isMusicPlaying = false;
+        updateMusicIcon();
+      }
+    }
+
+    function updateMusicIcon() {
+      const playIcon = document.getElementById('play-icon');
+      const pauseIcon = document.getElementById('pause-icon');
+      
+      if (isMusicPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+      }
+    }
+
+    // --- View management ---
+    function switchView(viewId) {
+      const views = document.querySelectorAll('section[role="region"]');
+      const targetView = document.getElementById(viewId);
+
+      views.forEach(v => {
+        v.classList.add('hidden');
+        v.classList.add('page-enter');
+        v.classList.remove('page-transition');
+      });
+
+      if (!targetView) return;
+
+      // view-specific actions
+      if (viewId === 'view-invitation') {
+        playMusic();
+        blastConfetti();
+      } else if (viewId === 'view-landing') {
+        // Keep music playing when navigating back
+        // Don't stop it - let user control via button
+      }
+
+      // show target with a repaint for transition
+      targetView.classList.remove('hidden');
+      void targetView.offsetWidth;
+      targetView.classList.add('page-transition');
+      targetView.classList.remove('page-enter');
+
+      // Manage countdown interval: only active on landing
+      if (viewId === 'view-landing') {
+        if (!countdownInterval) {
+          updateCountdown();
+          countdownInterval = setInterval(updateCountdown, 1000);
+        }
+      } else {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+    }
+
+    // Primary CTA click handler (ensures user gesture for audio)
+    function handlePrimaryClick() {
+      // play sound and navigate
+      playMusic();
+      blastConfetti();
+      switchView('view-invitation');
+    }
+
+    // --- Countdown ---
+    function updateCountdown() {
+      const now = Date.now();
+      const distance = GRADUATION_DATE - now;
+      const countdownEl = document.getElementById('countdown');
+
+      if (!countdownEl) return;
+
+      if (distance <= 0) {
+        countdownEl.textContent = "CEREMONY IS LIVE!";
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownEl.textContent = `${String(days).padStart(2,'0')}d ${String(hours).padStart(2,'0')}h ${String(minutes).padStart(2,'0')}m ${String(seconds).padStart(2,'0')}s`;
+    }
+
+    // --- Graduates rendering ---
+    function renderGraduates() {
+      const listContainer = document.getElementById('graduates-list');
+      if (!listContainer) return;
+      listContainer.innerHTML = '';
+      GRADUATES.forEach(g => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeHtml(g.name)}</td>
+          <td class="id-cell">${escapeHtml(g.id)}</td>
+        `;
+        // optional: add onClick to show a small toast/detail
+        tr.addEventListener('click', () => {
+          // small visual feedback
+          tr.style.transition = 'background 0.12s ease';
+          tr.style.background = '#fffbeb';
+          setTimeout(() => tr.style.background = '', 350);
+        });
+        listContainer.appendChild(tr);
+      });
+    }
+
+    // utility to avoid XSS if dynamic content used later
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]; });
+    }
+
+    // --- Initialization ---
+    window.addEventListener('load', () => {
+      renderGraduates();
+      switchView('view-landing');
+    });
+
+    // Make sure countdown starts if user navigates back via browser history
+    window.addEventListener('pageshow', () => {
+      if (!countdownInterval && document.getElementById('view-landing') && !document.getElementById('view-landing').classList.contains('hidden')) {
+        updateCountdown();
+        countdownInterval = setInterval(updateCountdown, 1000);
+      }
+    });
+  </script>
+</body>
+</html>
